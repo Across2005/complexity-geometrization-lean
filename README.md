@@ -51,10 +51,10 @@ This repository is the one most exposed to the openai/math releases, and the rel
 The paper of this repository is deposited on aiXiv. The links below are the ones aiXiv itself provides for that record.
 
 - Paper page (aiXiv): https://aixiv.online/abs/2701.00010
-- PDF of the deposited version: https://aixiv.online/pdf/2701.00010v2
-- LaTeX source of the deposited version: https://aixiv.online/src/2701.00010v2
+- PDF of the deposited version: https://aixiv.online/pdf/2701.00010v3
+- LaTeX source of the deposited version: https://aixiv.online/src/2701.00010v3
 - BibTeX: https://aixiv.online/bibtex/2701.00010
-- Deposited version: v2; content hash of the deposited LaTeX source: `sha256:a693ab9258f60af2bf5948d216d998b5917ed376648b1bd2a13b9ead2344d356`
+- Deposited version: v3; content hash of the deposited LaTeX source: `sha256:029ede2539a0b92e7fe90f869e8e3f17d6e33e2e187de895397e1a640384ffe9`
 - Primary category: quant-ph
 
 aiXiv does not expose a DOI field for this record at the time of writing, so the identifier of the deposit is its aiXiv number; the links above are the canonical ones, and the version hash is the immutable evidence of the deposited bytes.
@@ -68,7 +68,7 @@ aiXiv does not expose a DOI field for this record at the time of writing, so the
   archivePrefix = {aiXiv},
   primaryClass  = {quant-ph},
   url           = {https://aixiv.online/abs/2701.00010},
-  note          = {aiXiv:2701.00010v2, sha256:a693ab9258f60af2…. Code: https://github.com/Across2005/complexity-geometrization-lean}
+  note          = {aiXiv:2701.00010v3, sha256:029ede2539a0b92e…. Code: https://github.com/Across2005/complexity-geometrization-lean}
 }
 ```
 
