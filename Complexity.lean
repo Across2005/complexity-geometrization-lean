@@ -46,6 +46,17 @@ Gap: entropy and logarithms are analytic; the standard references are Vidal (PRL
 Verstraete-Cirac (PRB 73, 094423) and Schollwock (Ann. Phys. 326, 96). Not formalized here. -/
 theorem placeholder_lemma1_schmidt_bound : True := by sorry
 
+/-- Placeholder for Lemma 2 (bond dimension of a two-dimensional PEPS across a cut): a cut of
+length L crosses L bonds of dimension D, so the Schmidt rank across it is at most D^L and equals
+D^L for generic tensors, i.e. D^(sqrt N) in terms of the number of sites N = L^2. Gap: the Schmidt
+decomposition of a projected entangled pair state across a cut; the counting argument is elementary
+but is not formalized in this file. -/
+theorem placeholder_lemma2_peps_cut : True := by sorry
+
+/-- Placeholder for Corollary 2 (a polynomial-bond-dimension observer cannot be lossless for a
+volume law): immediate from Lemma 1 and Definition 2. Not formalized here. -/
+theorem placeholder_corollary2_volume_law : True := by sorry
+
 /-! ## Cited inputs and labelled conjectures: axioms, not proofs -/
 
 axiom peps_contraction_hardness : True -- Schuch et al. quant-ph/0611050; Haferkamp et al. arXiv:1810.00738: contracting 2D PEPS of constant bond dimension is #P-hard (worst case) and average-case hard.
