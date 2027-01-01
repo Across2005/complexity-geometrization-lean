@@ -16,6 +16,21 @@ A (machine-proved nat skeleton): exponential bond-dimension growth. B (sorry): L
 - B class: `sorry` placeholders with explicit gap notes; not machine-proved.
 - C / D class: `axiom` declarations for cited physical inputs and labelled conjectures; not proofs.
 
+## Relation to OpenAI's openai/math releases (checked 2027-01-01)
+
+OpenAI maintains a public collection of mathematical manuscripts and Lean formalizations produced by an unnamed internal model (the `openai/math` repository; families are listed in its `CONTENTS.md`, releases in `history.md`). OpenAI states that these are raw research data rather than polished papers, does not submit them to journals, and notes that some unformalized results may contain issues; one family was withdrawn in full on 2026-10-07 after a sign error and 14 further manuscripts were revised. Everything quoted below is therefore cited as an unrefereed preprint with its formalization status stated explicitly.
+
+No declaration in this repository is a consequence of those results, and none of them is imported here as a proof.
+
+### Items checked against this repository
+
+This repository is the one most exposed to the openai/math releases, and the relation is the opposite of a dependency: the relevant OpenAI results are neighbouring work, not inputs to any declaration here.
+
+- Family 378, "The Exponential Time Hypothesis is False" (2026-10-26, Lean-formalized): exact counting of satisfying assignments of a canonically encoded fixed-width $k$-CNF in subexponential time and polynomial space; the case of 3-SAT refutes ETH. An independent working group led by Impagliazzo, Paturi and Williams is examining the result. This concerns Turing-machine time complexity, whereas Conjecture 2 of the manuscript is a statement about physical resources and is explicitly not a resolution of P vs NP; the two must not be conflated.
+- Family 379, "Euclidean geometry in the asymptotic spectrum of tensors" with its circuit lower bounds and the separation of Valiant's hierarchy, and family 380 on strongly polynomial linear programming and the matrix multiplication exponent nine fourths (both with listed Lean formalizations): these give formal treatments of tensor geometry and of circuit lower bounds that sit close to the manuscript's heuristic dictionary. None of them establishes that dictionary, which remains labelled a conjecture here.
+- Family 265 (no listed Lean formalization) supplies a two-dimensional area law and a PEPS bond-dimension bound, i.e. the closest machine-assisted statement to Lemma 1. Because it is not formalized, `axiom area_law` and the class-B status of `lemma1_bond` are unchanged.
+- Family 390, on the failure of weak and strong cosmic censorship, is unrelated to the claims made in this file.
+
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
