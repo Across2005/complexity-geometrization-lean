@@ -3,7 +3,7 @@
 -- Class disclosure: A (machine-proved nat skeleton): exponential bond-dimension growth. B (sorry): Lemma 1 bond-dimension bound. C (axiom): covariant area law. D (axiom, labelled conjecture/postulate): physical no-go, Complexity=Volume. Lemma 1 (S <= ln D) and the dictionary / physical no-go are NOT Lean-proved here (numeric / labelled-conjecture status in the paper).
 -- A = machine-proved (Lean core, nat skeleton); B = sorry with gap notes (NOT proved); C/D = axiom (NOT proved).
 -- Compiled with lean-4.36.0. Updated 2027-01-01 (v16/v17 lemmas). Manuscript text is NOT included in this repository.
--- Relation to OpenAI openai/math releases: see README.md (checked 2027-01-01). No declaration here depends on or imports those results; the area law stays class C because, as of 2027-01-01, no Lean formalization for the corresponding OpenAI area-law family is listed in that catalogue.
+-- Relation to OpenAI openai/math releases: see README.md (checked 2027-01-01). No declaration here depends on or imports those results; the area law stays class C because, as of 2027-01-01, no Lean formalization for the corresponding OpenAI area-law family is listed in OpenAI's `lean/docs` catalogue.
 theorem exp_growth (n : Nat) : 2 ^ (n + 1) = 2 ^ n * 2 := by rw [Nat.pow_succ]
 theorem bond_ratio : 2 ^ 10 = 1024 := by decide
 theorem vol_bond (n : Nat) : 2 ^ (n + 10) = 2 ^ n * 1024 := by rw [Nat.pow_add, bond_ratio]
