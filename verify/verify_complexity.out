@@ -1,0 +1,4 @@
+S_MPS_max(D=2)= 0.693147 (area law bounded)
+volume-law D_needed(10/20/40)= 148.4 22026.5 485165195.4
+growth ratio per +10 sites= 148.413 (exponential)
+ALL CHECKS PASSED
