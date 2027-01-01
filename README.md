@@ -8,13 +8,28 @@ Author: Yue Zheng (Civil Aviation University of China, Tianjin, China; ORCID 000
 
 This repository contains only the Lean formalization skeleton for the paper above; the manuscript itself is not included.
 
+## Repository layout
+
+- `Complexity.lean` — the Lean skeleton, with every declaration classified (see below).
+- `verify/verify_complexity.py` — evaluates the Schmidt-rank bound D >= exp(cN) at the system sizes quoted in the paper.
+- `verify/verify_complexity.out` — the captured output of that script, as deposited.
+- `lean-toolchain` — the pinned toolchain (Lean 4.36.0).
+
+Run the verification from the repository root:
+
+    python verify/verify_complexity.py
+
 ## Status disclosure
 
-A (machine-proved nat skeleton): exponential bond-dimension growth. B (sorry): Lemma 1 (S <= ln D implies D >= e^S; numeric-checked in the paper, not Lean-proved). C (axiom): covariant area law. D (axiom, labelled conjecture / postulate): physical no-go (physical P != NP), Complexity = Volume. The dictionary / physical no-go are NOT Lean-proved here.
+Every declaration in `Complexity.lean` falls into exactly one of three classes.
 
-- A class: self-contained Lean-core proofs (nat / definitional skeleton), machine-checked.
-- B class: `sorry` placeholders with explicit gap notes; not machine-proved.
-- C / D class: `axiom` declarations for cited physical inputs and labelled conjectures; not proofs.
+**Machine-checked (Lean, exit code 0).** Four arithmetic facts: `exp_growth`, `bond_ratio`, `vol_bond` (powers of two, including 2^10 = 1024) and `exp_dominates_linear : N + 1 <= 2^N`, a discrete proxy for the exponential cost.
+
+**Placeholder (not proved).** Lemma 1, the Schmidt-rank bound S <= ln D (standard: Vidal, PRL 91, 147902; Verstraete-Cirac, PRB 73, 094423; Schollwöck, Ann. Phys. 326, 96), is declared as `placeholder_lemma1_schmidt_bound` with a gap note. **No continuum claim of the paper is represented here as a machine proof.** Mathlib is not available for this project.
+
+**Cited inputs and labelled conjectures (axioms, not proofs).** `peps_contraction_hardness` (Schuch et al.; Haferkamp et al.: contracting 2D PEPS of constant bond dimension is #P-hard in the worst case and average-case hard), `area_law` (Eisert-Cramer-Plenio, RMP 82, 277), `complexity_volume` (Postulate 1), and Conjectures 1-4 of the paper (`conjecture1_dictionary`, `conjecture2_connectivity`, `conjecture3_physical_emergence`, `conjecture4_protection_lock`).
+
+The numerical evaluation of Lemma 1 is done by the script in `verify/`; its output is deposited with it. The covariant entropy bound is not used as a quantitative input in the paper.
 
 ## Relation to OpenAI's openai/math releases (checked 2027-01-01)
 
@@ -26,9 +41,9 @@ No declaration in this repository is a consequence of those results, and none of
 
 This repository is the one most exposed to the openai/math releases, and the relation is the opposite of a dependency: the relevant OpenAI results are neighbouring work, not inputs to any declaration here.
 
-- Family 378, "The Exponential Time Hypothesis is False" (2026-10-26, Lean-formalized): exact counting of satisfying assignments of a canonically encoded fixed-width $k$-CNF in subexponential time and polynomial space; the case of 3-SAT refutes ETH. An independent working group led by Impagliazzo, Paturi and Williams is examining the result. This concerns Turing-machine time complexity, whereas Conjecture 2 of the manuscript is a statement about physical resources and is explicitly not a resolution of P vs NP; the two must not be conflated.
+- Family 378, "The Exponential Time Hypothesis is False" (2026-10-26, Lean-formalized): exact counting of satisfying assignments of a canonically encoded fixed-width k-CNF in subexponential time and polynomial space; the case of 3-SAT refutes ETH. An independent working group led by Impagliazzo, Paturi and Williams is examining the result. This concerns Turing-machine time complexity, whereas Conjecture 3 of the manuscript is a statement about physical resources and is explicitly not a resolution of P vs NP; the two must not be conflated.
 - Family 379, "Euclidean geometry in the asymptotic spectrum of tensors", whose seven manuscripts include the matrix multiplication exponent nine fourths, the separation of Valiant's hierarchy and circuit lower bounds for the permanent and the Hamiltonian cycle, and family 380, whose two manuscripts give strongly polynomial linear programming (Smale's ninth problem) and the disproof of the polynomial Hirsch conjecture; both families have listed Lean formalizations (`lean/docs/379.md`, `lean/docs/380.md`). These give formal treatments of tensor geometry and of circuit lower bounds that sit close to the manuscript's heuristic dictionary. None of them establishes that dictionary, which remains labelled a conjecture here.
-- Family 265 (as of 2027-01-01 no Lean formalization listed in OpenAI's `lean/docs` catalogue, no `265.md`) supplies a two-dimensional area law and a PEPS bond-dimension bound, i.e. the closest published statement to Lemma 1. Because it is not formalized, `axiom area_law` and the class-B status of `lemma1_bond` are unchanged.
+- Family 265 (as of 2027-01-01 no Lean formalization listed in OpenAI's `lean/docs` catalogue, no `265.md`) supplies a two-dimensional area law and a PEPS bond-dimension bound, i.e. the closest published statement to Lemma 1. Because it is not formalized, `axiom area_law` and the placeholder status of `placeholder_lemma1_schmidt_bound` are unchanged.
 - Family 390, on the failure of weak and strong cosmic censorship, is unrelated to the claims made in this file.
 
 ## Build
@@ -36,4 +51,3 @@ This repository is the one most exposed to the openai/math releases, and the rel
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
 
     lean Complexity.lean
-
