@@ -10,7 +10,7 @@ This repository contains only the Lean formalization skeleton for the paper abov
 
 ## Status disclosure
 
-A (machine-proved nat skeleton): exponential bond-dimension growth. C (axiom): covariant area law. Lemma 1 (S <= ln D) and the dictionary / physical no-go are NOT Lean-proved here (numeric / labelled-conjecture status in the paper).
+A (machine-proved nat skeleton): exponential bond-dimension growth. B (sorry): Lemma 1 (S <= ln D implies D >= e^S; numeric-checked in the paper, not Lean-proved). C (axiom): covariant area law. D (axiom, labelled conjecture / postulate): physical no-go (physical P != NP), Complexity = Volume. The dictionary / physical no-go are NOT Lean-proved here.
 
 - A class: self-contained Lean-core proofs (nat / definitional skeleton), machine-checked.
 - B class: `sorry` placeholders with explicit gap notes; not machine-proved.
