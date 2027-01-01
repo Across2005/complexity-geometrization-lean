@@ -46,6 +46,34 @@ This repository is the one most exposed to the openai/math releases, and the rel
 - Family 265 (as of 2027-01-01 no Lean formalization listed in OpenAI's `lean/docs` catalogue, no `265.md`) supplies a two-dimensional area law and a PEPS bond-dimension bound, i.e. the closest published statement to Lemma 1. Because it is not formalized, `axiom area_law` and the placeholder status of `placeholder_lemma1_schmidt_bound` are unchanged.
 - Family 390, on the failure of weak and strong cosmic censorship, is unrelated to the claims made in this file.
 
+## Citation and identifier
+
+The paper of this repository is deposited on aiXiv. The links below are the ones aiXiv itself provides for that record.
+
+- Paper page (aiXiv): https://aixiv.online/abs/2701.00010
+- PDF of the deposited version: https://aixiv.online/pdf/2701.00010v2
+- LaTeX source of the deposited version: https://aixiv.online/src/2701.00010v2
+- BibTeX: https://aixiv.online/bibtex/2701.00010
+- Deposited version: v2; content hash of the deposited LaTeX source: `sha256:a693ab9258f60af2bf5948d216d998b5917ed376648b1bd2a13b9ead2344d356`
+- Primary category: quant-ph
+
+aiXiv does not expose a DOI field for this record at the time of writing, so the identifier of the deposit is its aiXiv number; the links above are the canonical ones, and the version hash is the immutable evidence of the deposited bytes.
+
+```bibtex
+@misc{zheng2027aixiv270100010,
+  title         = {The Geometrization of Computational Complexity: A Physical Reinterpretation of P vs NP via Emergent Spacetime and Tensor Networks},
+  author        = {Yue Zheng},
+  year          = {2027},
+  eprint        = {2701.00010},
+  archivePrefix = {aiXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://aixiv.online/abs/2701.00010},
+  note          = {aiXiv:2701.00010v2, sha256:a693ab9258f60af2…. Code: https://github.com/Across2005/complexity-geometrization-lean}
+}
+```
+
+The repository code and the deposited paper are kept in step: the scripts in `verify/` are the ones quoted in the paper, and the Lean file carries the same three-way classification (machine-checked, explicitly labelled placeholder, cited input).
+
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
